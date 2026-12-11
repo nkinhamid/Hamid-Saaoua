@@ -66,8 +66,8 @@ def load_data(path=None):
 
     #  If the number of ';' characters in the header exceeds the number of ',' characters,
     #  it indicates the use of the UCI format; otherwise, it is a standard CSV file.
-    semcln = ";" if header.count(";") > header.count(",") else ","
-    return pd.read_csv(path, semcln=semcln)    
+    sep = ";" if header.count(";") > header.count(",") else ","
+    return pd.read_csv(path, sep=sep)    
 
 
 # -------------------------
@@ -225,8 +225,8 @@ class DecisionTree:
         X = np.asarray(X, dtype=float)  # It accepts DataFrame objects or lists, and operates on arrays of type float
         y = np.asarray(y).astype(int)   # Labels as 0, 1 integers
         self._rng = np.random.RandomState(self.random_state)   # The tree own generator
-        self.n_features = X.shape[1]
-        self.tree = self.build(X, y, depth=0)    # The tree grows recursively from the root
+        self.n_features_ = X.shape[1]
+        self.tree = self._build(X, y, depth=0)    # The tree grows recursively from the root
         return self
 
     def _n_try(self):
@@ -367,7 +367,7 @@ class RandomForest:
             self.trees.append(tree)
         return self    
 
-    def predict_probablity(self, X):
+    def predict_probability(self, X):
         """
         Average class 1 probabilities for the trees
         """
